@@ -4,18 +4,53 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Настройки</title>
-  <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/exifr/dist/full.umd.js"></script>
   <style>
     :root {
       --bg: #f2f2f7;
       --card: #ffffff;
-      --text: #1c1c1e;
+      --card-elevated: #f7f7fa;
+      --text: #000000;
+      --text-secondary: #3c3c43;
       --muted: #8e8e93;
-      --accent: #2c2c2e;
-      --line: #e5e5ea;
+      --accent: #1c1c1e;
+      --accent-text: #ffffff;
+      --seg-bg: rgba(118, 118, 128, 0.12);
+      --seg-pill: #ffffff;
+      --line: rgba(60, 60, 67, 0.12);
+      --switch-off: #e9e9ea;
+      --switch-on: #34c759;
       --danger: #ff3b30;
+      --danger-bg: rgba(255, 59, 48, 0.12);
+      --warn: #ff9500;
+      --ok: #34c759;
+      --soft-btn: rgba(118, 118, 128, 0.12);
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      --pill-shadow: 0 2px 6px rgba(0, 0, 0, 0.1), 0 0.5px 1px rgba(0, 0, 0, 0.06);
+    }
+
+    body.dark {
+      --bg: #000000;
+      --card: #1c1c1e;
+      --card-elevated: #2c2c2e;
+      --text: #ffffff;
+      --text-secondary: #ebebf5;
+      --muted: #8e8e93;
+      --accent: #ffffff;
+      --accent-text: #000000;
+      --seg-bg: rgba(118, 118, 128, 0.24);
+      --seg-pill: #3a3a3c;
+      --line: rgba(84, 84, 88, 0.45);
+      --switch-off: #39393d;
+      --switch-on: #30d158;
+      --danger: #ff453a;
+      --danger-bg: rgba(255, 69, 58, 0.16);
+      --warn: #ff9f0a;
+      --ok: #30d158;
+      --soft-btn: rgba(118, 118, 128, 0.24);
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+      --pill-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
     }
 
     * {
@@ -23,16 +58,17 @@
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
     }
 
     body {
       background-color: var(--bg);
       color: var(--text);
-      padding: 14px 16px 92px;
+      padding: 12px 16px 96px;
       min-height: 100vh;
       user-select: none;
       -webkit-font-smoothing: antialiased;
+      transition: background-color 0.22s ease, color 0.22s ease;
     }
 
     .wrap {
@@ -40,26 +76,90 @@
       margin: 0 auto;
     }
 
+    .top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 2px 14px;
+    }
+
+    .top-title {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      color: var(--text);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 20px;
+      background: var(--card);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      box-shadow: var(--shadow);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+      transition: background-color 0.2s ease;
+    }
+
+    .status-dot.paused {
+      background: var(--warn);
+    }
+
+    .theme-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: var(--card);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.12s ease;
+    }
+
+    .theme-btn:active {
+      transform: scale(0.92);
+    }
+
     .seg-bar {
       position: relative;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      background: #e3e3e8;
-      padding: 3px;
-      border-radius: 11px;
-      margin-bottom: 16px;
+      background: var(--seg-bg);
+      padding: 2.5px;
+      border-radius: 10px;
+      margin-bottom: 18px;
     }
 
     .seg-pill {
       position: absolute;
-      top: 3px;
-      bottom: 3px;
-      left: 3px;
-      width: calc((100% - 6px) / 4);
-      background: var(--card);
-      border-radius: 8.5px;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08), 0 0.5px 1px rgba(0, 0, 0, 0.04);
-      transition: transform 0.24s cubic-bezier(0.32, 0.72, 0, 1);
+      top: 2.5px;
+      bottom: 2.5px;
+      left: 2.5px;
+      width: calc((100% - 5px) / 4);
+      background: var(--seg-pill);
+      border-radius: 8px;
+      box-shadow: var(--pill-shadow);
+      transition: transform 0.26s cubic-bezier(0.32, 0.72, 0, 1);
       z-index: 1;
     }
 
@@ -68,10 +168,10 @@
       z-index: 2;
       border: none;
       background: transparent;
-      padding: 7px 2px;
+      padding: 6.5px 2px;
       font-size: 13px;
       font-weight: 500;
-      color: #636366;
+      color: var(--muted);
       cursor: pointer;
       transition: color 0.2s ease;
     }
@@ -83,7 +183,7 @@
 
     .view {
       display: none;
-      animation: fade 0.18s ease-out;
+      animation: fade 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .view.active {
@@ -91,27 +191,37 @@
     }
 
     @keyframes fade {
-      from { opacity: 0; transform: translateY(3px); }
+      from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
+    }
+
+    .sec-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--muted);
+      padding: 0 14px 6px;
     }
 
     .card {
       background: var(--card);
       border-radius: 14px;
-      padding: 0 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+      padding: 0 14px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      transition: background-color 0.22s ease;
     }
 
     .card-pad {
-      padding: 15px 16px;
+      padding: 14px;
     }
 
     .row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 0;
+      padding: 11px 0;
       border-bottom: 0.5px solid var(--line);
       gap: 12px;
     }
@@ -119,6 +229,38 @@
     .row:last-child,
     .row-no-border {
       border-bottom: none;
+    }
+
+    .row-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .icon-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #ffffff;
+    }
+
+    .ic-orange { background: #ff9500; }
+    .ic-red { background: #ff3b30; }
+    .ic-blue { background: #007aff; }
+    .ic-purple { background: #af52de; }
+    .ic-pink { background: #ff2d55; }
+    .ic-teal { background: #30b0c7; }
+    .ic-indigo { background: #5856d6; }
+    .ic-green { background: #34c759; }
+    .ic-gray { background: #636366; }
+
+    .info {
+      min-width: 0;
     }
 
     .info h3 {
@@ -137,8 +279,8 @@
 
     .switch {
       position: relative;
-      width: 50px;
-      height: 30px;
+      width: 51px;
+      height: 31px;
       flex-shrink: 0;
     }
 
@@ -152,26 +294,26 @@
       position: absolute;
       cursor: pointer;
       inset: 0;
-      background-color: #e5e5ea;
-      transition: background-color 0.22s ease;
-      border-radius: 30px;
+      background-color: var(--switch-off);
+      transition: background-color 0.24s ease;
+      border-radius: 31px;
     }
 
     .slider:before {
       position: absolute;
       content: "";
-      height: 26px;
-      width: 26px;
+      height: 27px;
+      width: 27px;
       left: 2px;
       bottom: 2px;
       background-color: #ffffff;
-      transition: transform 0.22s cubic-bezier(0.32, 0.72, 0, 1);
+      transition: transform 0.24s cubic-bezier(0.32, 0.72, 0, 1);
       border-radius: 50%;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15), 0 0 1px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18), 0 0 1px rgba(0, 0, 0, 0.08);
     }
 
     input:checked + .slider {
-      background-color: var(--accent);
+      background-color: var(--switch-on);
     }
 
     input:checked + .slider:before {
@@ -182,7 +324,7 @@
       max-height: 0;
       overflow: hidden;
       opacity: 0;
-      transition: max-height 0.24s ease, opacity 0.2s ease, padding 0.2s ease;
+      transition: max-height 0.25s ease, opacity 0.2s ease, padding 0.2s ease;
       border-bottom: 0.5px solid var(--line);
     }
 
@@ -196,26 +338,51 @@
       border-bottom: none;
     }
 
+    .input-group {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
     .input-box {
       width: 100%;
-      padding: 9px 12px;
+      padding: 10px 12px;
       border: 1px solid var(--line);
       border-radius: 10px;
-      background: #f7f7fa;
+      background: var(--card-elevated);
       font-size: 14px;
       color: var(--text);
       outline: none;
       transition: border-color 0.18s ease, background-color 0.18s ease;
     }
 
+    .input-box.with-btn {
+      padding-right: 68px;
+    }
+
     .input-box:focus {
-      background: #ffffff;
-      border-color: #8e8e93;
+      border-color: var(--muted);
+    }
+
+    .paste-btn {
+      position: absolute;
+      right: 6px;
+      padding: 5px 9px;
+      border: none;
+      border-radius: 7px;
+      background: var(--soft-btn);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .paste-btn:active {
+      opacity: 0.75;
     }
 
     .input-error {
       border-color: var(--danger) !important;
-      background: #fff5f5 !important;
       animation: shake 0.32s ease;
     }
 
@@ -232,21 +399,15 @@
       justify-content: space-between;
       padding: 11px 0;
       border-bottom: 0.5px solid var(--line);
+      gap: 10px;
     }
 
     .ch-row:last-child {
       border-bottom: none;
     }
 
-    .ch-label {
-      font-size: 15px;
-      font-weight: 500;
-      color: var(--text);
-      flex-shrink: 0;
-    }
-
     .ch-input {
-      width: 65%;
+      width: 58%;
       border: none;
       background: transparent;
       text-align: right;
@@ -257,7 +418,7 @@
     }
 
     .ch-input::placeholder {
-      color: #c7c7cc;
+      color: var(--muted);
       font-family: -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
@@ -278,94 +439,143 @@
       cursor: pointer;
       transition: opacity 0.15s ease, transform 0.1s ease;
       background: var(--accent);
-      color: #ffffff;
+      color: var(--accent-text);
     }
 
     .btn:active {
       transform: scale(0.985);
-      opacity: 0.9;
+      opacity: 0.88;
     }
 
     .btn-soft {
-      background: #e9e9ee;
+      background: var(--soft-btn);
       color: var(--text);
     }
 
-    .btn-clear {
+    .btn-danger {
       width: 100%;
-      padding: 12px;
+      padding: 12px 14px;
       border: none;
       border-radius: 12px;
-      background: rgba(255, 59, 48, 0.1);
+      background: var(--danger-bg);
       color: var(--danger);
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.15s ease;
+      transition: opacity 0.15s ease, transform 0.1s ease;
       margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
 
-    .btn-clear:active {
-      background: rgba(255, 59, 48, 0.18);
+    .btn-danger:active {
+      transform: scale(0.99);
+      opacity: 0.8;
     }
 
     .file-pick {
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      border: 1px dashed #c7c7cc;
-      border-radius: 10px;
-      padding: 14px 12px;
-      background: #f9f9fb;
+      gap: 6px;
+      border: 1.5px dashed var(--line);
+      border-radius: 12px;
+      padding: 18px 12px;
+      background: var(--card-elevated);
       cursor: pointer;
       font-size: 13.5px;
       font-weight: 500;
       color: var(--text);
       margin-top: 10px;
-      transition: background 0.15s ease;
+      transition: border-color 0.15s ease, opacity 0.15s ease;
     }
 
     .file-pick:active {
-      background: #efeff4;
+      opacity: 0.8;
     }
 
     .file-pick input {
       display: none;
     }
 
+    .risk-meter {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--card-elevated);
+    }
+
+    .risk-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .risk-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 6px;
+      background: var(--soft-btn);
+      overflow: hidden;
+    }
+
+    .risk-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 6px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+    }
+
     .out-box {
       margin-top: 10px;
       padding: 11px 12px;
       border-radius: 10px;
-      background: #f4f4f8;
+      background: var(--card-elevated);
       font-size: 12.5px;
-      line-height: 1.5;
+      line-height: 1.55;
       color: var(--text);
       white-space: pre-wrap;
       word-break: break-word;
       display: none;
+      user-select: text;
     }
 
     .map-link {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
       margin-top: 8px;
-      padding: 6px 10px;
-      background: #e5e5ea;
+      padding: 9px 12px;
+      background: var(--soft-btn);
       color: var(--text);
-      border-radius: 7px;
+      border-radius: 9px;
       text-decoration: none;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 600;
     }
 
     .bottom-bar {
       position: fixed;
-      bottom: 14px;
-      left: 16px;
-      right: 16px;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 10px 16px 16px;
+      background: linear-gradient(to top, var(--bg) 72%, transparent);
+      z-index: 20;
+    }
+
+    .bottom-inner {
       max-width: 460px;
       margin: 0 auto;
-      z-index: 20;
     }
 
     .save-btn {
@@ -374,34 +584,40 @@
       border: none;
       border-radius: 13px;
       background: var(--accent);
-      color: #ffffff;
+      color: var(--accent-text);
       font-size: 15px;
       font-weight: 600;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
       cursor: pointer;
       transition: transform 0.1s ease, opacity 0.15s ease;
     }
 
     .save-btn:active {
-      transform: scale(0.99);
-      opacity: 0.92;
+      transform: scale(0.985);
+      opacity: 0.9;
     }
 
     .toast {
       position: fixed;
-      top: 12px;
+      top: 14px;
       left: 50%;
-      transform: translateX(-50%) translateY(-80px);
+      transform: translateX(-50%) translateY(-90px);
       background: rgba(28, 28, 30, 0.92);
       color: #ffffff;
-      padding: 9px 16px;
-      border-radius: 20px;
+      padding: 9px 18px;
+      border-radius: 22px;
       font-size: 13px;
       font-weight: 500;
       z-index: 100;
-      transition: transform 0.25s cubic-bezier(0.32, 0.72, 0, 1);
+      transition: transform 0.28s cubic-bezier(0.32, 0.72, 0, 1);
       pointer-events: none;
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    }
+
+    body.dark .toast {
+      background: rgba(58, 58, 60, 0.94);
     }
 
     .toast.show {
@@ -444,6 +660,21 @@
   <div id="toast" class="toast">Сохранено</div>
 
   <div class="wrap">
+    <div class="top-header">
+      <div class="top-title">Панель</div>
+      <div class="top-actions">
+        <div class="status-chip">
+          <span id="status_dot" class="status-dot"></span>
+          <span id="status_text">Активен</span>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()" aria-label="Сменить тему">
+          <svg id="theme_icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
     <div class="seg-bar">
       <div id="seg_pill" class="seg-pill"></div>
       <button class="seg-btn active" onclick="switchTab('main', 0, this)">Основное</button>
@@ -453,64 +684,103 @@
     </div>
 
     <div id="main" class="view active">
+      <div class="sec-label">Перехват событий</div>
       <div class="card">
         <div class="row">
-          <div class="info">
-            <h3>Пауза</h3>
-            <p>Временно не следить за чатами</p>
+          <div class="row-left">
+            <div class="icon-badge ic-orange">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+            </div>
+            <div class="info">
+              <h3>Пауза</h3>
+              <p>Временно не следить за чатами</p>
+            </div>
           </div>
           <label class="switch">
-            <input type="checkbox" id="paused">
+            <input type="checkbox" id="paused" onchange="updateStatusBadge(); haptic('light')">
             <span class="slider"></span>
           </label>
         </div>
+
         <div class="row">
-          <div class="info">
-            <h3>Удаленные</h3>
-            <p>Присылать стертые сообщения</p>
+          <div class="row-left">
+            <div class="icon-badge ic-red">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+            </div>
+            <div class="info">
+              <h3>Удаленные</h3>
+              <p>Присылать стертые сообщения</p>
+            </div>
           </div>
           <label class="switch">
-            <input type="checkbox" id="save_deleted" checked>
+            <input type="checkbox" id="save_deleted" checked onchange="haptic('light')">
             <span class="slider"></span>
           </label>
         </div>
+
         <div class="row">
-          <div class="info">
-            <h3>Измененные</h3>
-            <p>Показывать текст до и после правки</p>
+          <div class="row-left">
+            <div class="icon-badge ic-blue">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+            </div>
+            <div class="info">
+              <h3>Измененные</h3>
+              <p>Текст до и после редактирования</p>
+            </div>
           </div>
           <label class="switch">
-            <input type="checkbox" id="save_edited" checked>
+            <input type="checkbox" id="save_edited" checked onchange="haptic('light')">
             <span class="slider"></span>
           </label>
         </div>
+      </div>
+
+      <div class="sec-label">Медиафайлы</div>
+      <div class="card">
         <div class="row">
-          <div class="info">
-            <h3>Голосовые и кружки</h3>
-            <p>Сохранять войсы и видеосообщения</p>
+          <div class="row-left">
+            <div class="icon-badge ic-purple">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path></svg>
+            </div>
+            <div class="info">
+              <h3>Голосовые и кружки</h3>
+              <p>Сохранять войсы, музыку и видеосообщения</p>
+            </div>
           </div>
           <label class="switch">
-            <input type="checkbox" id="save_voice_circles" checked>
+            <input type="checkbox" id="save_voice_circles" checked onchange="haptic('light')">
             <span class="slider"></span>
           </label>
         </div>
+
         <div class="row">
-          <div class="info">
-            <h3>Фото и видео</h3>
-            <p>Сохранять обычные медиафайлы</p>
+          <div class="row-left">
+            <div class="icon-badge ic-pink">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+            </div>
+            <div class="info">
+              <h3>Фото, видео и GIF</h3>
+              <p>Сохранять изображения, ролики и анимации</p>
+            </div>
           </div>
           <label class="switch">
-            <input type="checkbox" id="save_photo_video" checked>
+            <input type="checkbox" id="save_photo_video" checked onchange="haptic('light')">
             <span class="slider"></span>
           </label>
         </div>
+
         <div class="row">
-          <div class="info">
-            <h3>Сгорающие</h3>
-            <p>Фото и видео с таймером по реплаю</p>
+          <div class="row-left">
+            <div class="icon-badge ic-teal">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            </div>
+            <div class="info">
+              <h3>Сгорающие</h3>
+              <p>Фото и видео с таймером по реплаю</p>
+            </div>
           </div>
           <label class="switch">
-            <input type="checkbox" id="save_protected" checked>
+            <input type="checkbox" id="save_protected" checked onchange="haptic('light')">
             <span class="slider"></span>
           </label>
         </div>
@@ -518,99 +788,183 @@
     </div>
 
     <div id="modes" class="view">
+      <div class="sec-label">Специальные функции</div>
       <div class="card">
         <div class="row" id="stealth_row">
-          <div class="info">
-            <h3>Инкогнито</h3>
-            <p>Не сохранять мои сообщения у других</p>
+          <div class="row-left">
+            <div class="icon-badge ic-gray">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+            </div>
+            <div class="info">
+              <h3>Инкогнито</h3>
+              <p>Не сохранять мои сообщения у других</p>
+            </div>
           </div>
           <label class="switch">
-            <input type="checkbox" id="stealth_mode" onchange="toggleSecretInputs()">
+            <input type="checkbox" id="stealth_mode" onchange="toggleSecretInputs(); haptic('light')">
             <span class="slider"></span>
           </label>
         </div>
         <div id="stealth_wrap" class="secret-wrap">
-          <input type="password" id="stealth_code" class="input-box" placeholder="Пароль">
+          <input type="password" id="stealth_code" class="input-box" placeholder="Пароль доступа">
         </div>
+
         <div class="row row-no-border" id="ai_row">
-          <div class="info">
-            <h3>Автоответчик</h3>
-            <p>Отвечать в личке в моем стиле с учетом контекста</p>
+          <div class="row-left">
+            <div class="icon-badge ic-indigo">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            </div>
+            <div class="info">
+              <h3>Автоответчик</h3>
+              <p>Отвечать в личке в моем стиле по контексту</p>
+            </div>
           </div>
           <label class="switch">
-            <input type="checkbox" id="ai_mode" onchange="toggleSecretInputs()">
+            <input type="checkbox" id="ai_mode" onchange="toggleSecretInputs(); haptic('light')">
             <span class="slider"></span>
           </label>
         </div>
         <div id="ai_wrap" class="secret-wrap last-secret">
-          <input type="password" id="ai_code" class="input-box" placeholder="Ключ">
+          <input type="password" id="ai_code" class="input-box" placeholder="Ключ активации">
         </div>
       </div>
-      <button class="btn-clear" onclick="clearBotCache()">Очистить кэш перехвата</button>
-      <button class="btn-clear" onclick="clearChatHistory()">Сбросить память диалогов</button>
+
+      <div class="sec-label">Управление памятью</div>
+      <button class="btn-danger" onclick="clearBotCache()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+        Очистить кэш перехвата
+      </button>
+      <button class="btn-danger" onclick="clearChatHistory()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path><path d="M16 16h5v5"></path></svg>
+        Сбросить память диалогов
+      </button>
     </div>
 
     <div id="channels" class="view">
+      <div class="sec-label">Маршрутизация архивов</div>
       <div class="card">
         <div class="ch-row">
-          <span class="ch-label">Текст</span>
+          <div class="row-left">
+            <div class="icon-badge ic-blue">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="17" y1="10" x2="3" y2="10"></line><line x1="21" y1="6" x2="3" y2="6"></line><line x1="21" y1="14" x2="3" y2="14"></line><line x1="17" y1="18" x2="3" y2="18"></line></svg>
+            </div>
+            <div class="info"><h3>Текст и файлы</h3></div>
+          </div>
           <input type="text" id="ch_text" class="ch-input" placeholder="Из конфига бота">
         </div>
+
         <div class="ch-row">
-          <span class="ch-label">Фото</span>
+          <div class="row-left">
+            <div class="icon-badge ic-pink">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+            </div>
+            <div class="info"><h3>Фото</h3></div>
+          </div>
           <input type="text" id="ch_photo" class="ch-input" placeholder="Из конфига бота">
         </div>
+
         <div class="ch-row">
-          <span class="ch-label">Видео</span>
+          <div class="row-left">
+            <div class="icon-badge ic-orange">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+            </div>
+            <div class="info"><h3>Видео и GIF</h3></div>
+          </div>
           <input type="text" id="ch_video" class="ch-input" placeholder="Из конфига бота">
         </div>
+
         <div class="ch-row">
-          <span class="ch-label">Войсы</span>
+          <div class="row-left">
+            <div class="icon-badge ic-purple">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path></svg>
+            </div>
+            <div class="info"><h3>Войсы и музыка</h3></div>
+          </div>
           <input type="text" id="ch_voice" class="ch-input" placeholder="Из конфига бота">
         </div>
+
         <div class="ch-row">
-          <span class="ch-label">Кружки</span>
+          <div class="row-left">
+            <div class="icon-badge ic-teal">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg>
+            </div>
+            <div class="info"><h3>Кружки</h3></div>
+          </div>
           <input type="text" id="ch_video_note" class="ch-input" placeholder="Из конфига бота">
         </div>
       </div>
     </div>
 
     <div id="tools" class="view">
+      <div class="sec-label">Безопасность ссылок</div>
       <div class="card card-pad">
-        <div class="info" style="margin-bottom: 10px;">
-          <h3>Проверка ссылки</h3>
-          <p>Домен, сервер, редиректы и безопасность</p>
+        <div class="row-left" style="margin-bottom: 12px;">
+          <div class="icon-badge ic-green">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          </div>
+          <div class="info">
+            <h3>Проверка ссылки</h3>
+            <p>Домен, сервер, редиректы и фишинг</p>
+          </div>
         </div>
-        <input type="text" id="scan_url_input" class="input-box" placeholder="https://...">
+
+        <div class="input-group">
+          <input type="text" id="scan_url_input" class="input-box with-btn" placeholder="https://...">
+          <button class="paste-btn" onclick="pasteUrl()">Вставить</button>
+        </div>
+
         <div class="btn-row">
-          <button class="btn btn-soft" onclick="quickScanUrl()">Тут</button>
-          <button class="btn" onclick="deepScanViaBot()">В чат</button>
+          <button class="btn btn-soft" onclick="quickScanUrl()">Проверить тут</button>
+          <button class="btn" onclick="deepScanViaBot()">Отправить в чат</button>
         </div>
+
+        <div id="risk_meter" class="risk-meter">
+          <div class="risk-head">
+            <span id="risk_label">Оценка</span>
+            <span id="risk_percent">0%</span>
+          </div>
+          <div class="risk-track">
+            <div id="risk_fill" class="risk-fill"></div>
+          </div>
+        </div>
+
         <div id="url_result" class="out-box"></div>
       </div>
 
+      <div class="sec-label">Криминалистика файлов</div>
       <div class="card card-pad">
-        <div class="info">
-          <h3>Метаданные фото</h3>
-          <p>Устройство, параметры съемки и геолокация</p>
+        <div class="row-left">
+          <div class="icon-badge ic-indigo">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+          </div>
+          <div class="info">
+            <h3>Метаданные фото</h3>
+            <p>Устройство, оптика, дата и геолокация</p>
+          </div>
         </div>
+
         <label class="file-pick">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
           <span id="file_label">Выбрать оригинал файла</span>
           <input type="file" id="exif_file" accept="image/*,.heic,.heif,.tiff,.dng,.cr2,.nef,.arw" onchange="parseExif(this)">
         </label>
+
         <div id="exif_result" class="out-box"></div>
         <div id="map_holder"></div>
-        <button id="send_exif_btn" class="btn btn-soft" style="display:none; margin-top:8px;" onclick="sendExifToBot()">В чат</button>
+        <button id="send_exif_btn" class="btn btn-soft" style="display:none; margin-top:8px;" onclick="sendExifToBot()">Отправить отчет в чат</button>
       </div>
     </div>
   </div>
 
   <div class="bottom-bar" id="save_bar">
-    <button class="save-btn" onclick="saveSettings()">Сохранить</button>
+    <div class="bottom-inner">
+      <button class="save-btn" onclick="saveSettings()">Сохранить изменения</button>
+    </div>
   </div>
 
   <script>
     const storageKey = "pashka_panel_cfg_v3";
+    const themeKey = "pashka_panel_theme";
     let lastExifReport = "";
     let unlockedStealth = false;
     let unlockedAi = false;
@@ -648,6 +1002,62 @@
       instagram: ["instagram.com", "instagr.am"]
     };
 
+    function haptic(type) {
+      if (!tg || !tg.HapticFeedback) return;
+      try {
+        if (type === "select") tg.HapticFeedback.selectionChanged();
+        else if (type === "success") tg.HapticFeedback.notificationOccurred("success");
+        else if (type === "error") tg.HapticFeedback.notificationOccurred("error");
+        else tg.HapticFeedback.impactOccurred("light");
+      } catch (e) {}
+    }
+
+    function applyTheme(isDark) {
+      document.body.classList.toggle("dark", isDark);
+      const icon = document.getElementById("theme_icon");
+      if (isDark) {
+        icon.innerHTML = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+      } else {
+        icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+      }
+      if (tg) {
+        try {
+          const bg = isDark ? "#000000" : "#f2f2f7";
+          tg.setHeaderColor(bg);
+          tg.setBackgroundColor(bg);
+        } catch (e) {}
+      }
+    }
+
+    function initTheme() {
+      const saved = localStorage.getItem(themeKey);
+      if (saved === "dark" || saved === "light") {
+        applyTheme(saved === "dark");
+      } else if (tg && tg.colorScheme) {
+        applyTheme(tg.colorScheme === "dark");
+      }
+    }
+
+    function toggleTheme() {
+      const nextDark = !document.body.classList.contains("dark");
+      localStorage.setItem(themeKey, nextDark ? "dark" : "light");
+      applyTheme(nextDark);
+      haptic("select");
+    }
+
+    function updateStatusBadge() {
+      const isPaused = document.getElementById("paused").checked;
+      const dot = document.getElementById("status_dot");
+      const text = document.getElementById("status_text");
+      if (isPaused) {
+        dot.classList.add("paused");
+        text.textContent = "Пауза";
+      } else {
+        dot.classList.remove("paused");
+        text.textContent = "Активен";
+      }
+    }
+
     function showToast(msg) {
       const t = document.getElementById("toast");
       t.textContent = msg;
@@ -660,6 +1070,7 @@
       el.classList.remove("input-error");
       void el.offsetWidth;
       el.classList.add("input-error");
+      haptic("error");
       showToast(hint);
       setTimeout(() => el.classList.remove("input-error"), 1200);
     }
@@ -689,7 +1100,10 @@
     function loadSettings() {
       try {
         const raw = localStorage.getItem(storageKey);
-        if (!raw) return;
+        if (!raw) {
+          updateStatusBadge();
+          return;
+        }
         const data = JSON.parse(raw);
 
         flagIds.forEach(k => {
@@ -710,6 +1124,7 @@
           });
         }
         toggleSecretInputs();
+        updateStatusBadge();
       } catch (e) {}
     }
 
@@ -720,6 +1135,7 @@
       btn.classList.add("active");
       document.getElementById("seg_pill").style.transform = `translateX(${idx * 100}%)`;
       document.getElementById("save_bar").style.display = (id === "tools") ? "none" : "block";
+      haptic("select");
     }
 
     function sendPayload(payload, toastText) {
@@ -729,8 +1145,10 @@
       }
       try {
         tg.sendData(JSON.stringify(payload));
+        haptic("success");
         showToast(toastText || "Отправлено");
       } catch (e) {
+        haptic("error");
         showToast("Открой через нижнюю кнопку Mini app");
       }
     }
@@ -790,6 +1208,18 @@
 
     function clearChatHistory() {
       sendPayload({ action: "clear_history" }, "Память диалогов сброшена");
+    }
+
+    async function pasteUrl() {
+      try {
+        const text = await navigator.clipboard.readText();
+        if (text) {
+          document.getElementById("scan_url_input").value = text.trim();
+          haptic("light");
+        }
+      } catch (e) {
+        showToast("Вставь ссылку вручную");
+      }
     }
 
     function extractCleanUrl(rawText) {
@@ -1050,7 +1480,6 @@
       const verdict = finalRisk < 25 ? "Чисто" : (finalRisk < 60 ? "Подозрительно" : "Фишинг");
 
       const lines = [
-        `Вердикт: ${verdict} (${finalRisk}%)`,
         `Исходный: ${cleanedInput}`,
         `Целевой хост: ${targetHost}`,
         `IP: ${ip || "нет"}`,
@@ -1063,24 +1492,46 @@
         lines.push(`\nДетали:\n- Признаков подмены не обнаружено`);
       }
 
-      return lines.join("\n");
+      return {
+        verdict,
+        risk: finalRisk,
+        text: lines.join("\n")
+      };
     }
 
     async function quickScanUrl() {
       const input = document.getElementById("scan_url_input");
       const raw = input.value.trim();
       const box = document.getElementById("url_result");
+      const meter = document.getElementById("risk_meter");
 
       if (!raw) {
         markInvalid(input, "Введи ссылку");
         return;
       }
 
+      haptic("light");
+      meter.style.display = "none";
       box.style.display = "block";
       box.textContent = "Проверка...";
 
       try {
-        box.textContent = await buildFullUrlReport(raw);
+        const res = await buildFullUrlReport(raw);
+        const color = res.risk < 25 ? "var(--ok)" : (res.risk < 60 ? "var(--warn)" : "var(--danger)");
+
+        document.getElementById("risk_label").textContent = res.verdict;
+        document.getElementById("risk_label").style.color = color;
+        document.getElementById("risk_percent").textContent = res.risk + "%";
+        document.getElementById("risk_percent").style.color = color;
+
+        const fill = document.getElementById("risk_fill");
+        fill.style.backgroundColor = color;
+        meter.style.display = "block";
+        requestAnimationFrame(() => {
+          fill.style.width = Math.max(res.risk, 6) + "%";
+        });
+
+        box.textContent = res.text;
       } catch (e) {
         box.textContent = "Некорректный адрес ссылки.";
       }
@@ -1145,6 +1596,7 @@
       const btn = document.getElementById("send_exif_btn");
       if (!file) return;
 
+      haptic("light");
       document.getElementById("file_label").textContent = file.name;
       box.style.display = "block";
       box.textContent = "Чтение файла...";
@@ -1309,6 +1761,7 @@
       sendPayload({ action: "exif_report", report: lastExifReport }, "Отчет отправлен");
     }
 
+    initTheme();
     loadSettings();
   </script>
 </body>
