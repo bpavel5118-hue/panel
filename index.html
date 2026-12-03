@@ -25,6 +25,7 @@
       --danger-bg: rgba(255, 59, 48, 0.12);
       --warn: #ff9500;
       --ok: #34c759;
+      --blue: #007aff;
       --soft-btn: rgba(118, 118, 128, 0.12);
       --shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
       --pill-shadow: 0 2px 6px rgba(0, 0, 0, 0.1), 0 0.5px 1px rgba(0, 0, 0, 0.06);
@@ -48,6 +49,7 @@
       --danger-bg: rgba(255, 69, 58, 0.16);
       --warn: #ff9f0a;
       --ok: #30d158;
+      --blue: #0a84ff;
       --soft-btn: rgba(118, 118, 128, 0.24);
       --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
       --pill-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
@@ -143,7 +145,7 @@
     .seg-bar {
       position: relative;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       background: var(--seg-bg);
       padding: 2.5px;
       border-radius: 10px;
@@ -155,7 +157,7 @@
       top: 2.5px;
       bottom: 2.5px;
       left: 2.5px;
-      width: calc((100% - 5px) / 4);
+      width: calc((100% - 5px) / 5);
       background: var(--seg-pill);
       border-radius: 8px;
       box-shadow: var(--pill-shadow);
@@ -169,10 +171,13 @@
       border: none;
       background: transparent;
       padding: 6.5px 2px;
-      font-size: 13px;
+      font-size: 11.5px;
       font-weight: 500;
       color: var(--muted);
       cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       transition: color 0.2s ease;
     }
 
@@ -420,6 +425,103 @@
     .ch-input::placeholder {
       color: var(--muted);
       font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .chat-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 0;
+      border-bottom: 0.5px solid var(--line);
+      cursor: pointer;
+      gap: 10px;
+      transition: opacity 0.12s ease;
+    }
+
+    .chat-item:last-child {
+      border-bottom: none;
+    }
+
+    .chat-item:active {
+      opacity: 0.7;
+    }
+
+    .chat-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--soft-btn);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .chat-item.selected .chat-avatar {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    .chat-meta {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .chat-time {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .chat-badge {
+      display: inline-block;
+      margin-top: 3px;
+      padding: 2px 7px;
+      border-radius: 10px;
+      font-size: 10.5px;
+      font-weight: 600;
+      background: var(--soft-btn);
+      color: var(--muted);
+    }
+
+    .chat-badge.waiting {
+      background: rgba(52, 199, 89, 0.16);
+      color: var(--ok);
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+
+    .mode-btn {
+      padding: 10px 8px;
+      border-radius: 10px;
+      border: 1.5px solid var(--line);
+      background: var(--card-elevated);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .mode-btn.active {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .empty-state {
+      padding: 20px 8px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
     }
 
     .btn-row {
@@ -677,10 +779,11 @@
 
     <div class="seg-bar">
       <div id="seg_pill" class="seg-pill"></div>
-      <button class="seg-btn active" onclick="switchTab('main', 0, this)">Основное</button>
+      <button class="seg-btn active" onclick="switchTab('main', 0, this)">Главное</button>
       <button class="seg-btn" onclick="switchTab('modes', 1, this)">Режимы</button>
-      <button class="seg-btn" onclick="switchTab('channels', 2, this)">Каналы</button>
-      <button class="seg-btn" onclick="switchTab('tools', 3, this)">Проверка</button>
+      <button class="seg-btn" onclick="switchTab('help', 2, this)">Помощь</button>
+      <button class="seg-btn" onclick="switchTab('channels', 3, this)">Каналы</button>
+      <button class="seg-btn" onclick="switchTab('tools', 4, this)">Скан</button>
     </div>
 
     <div id="main" class="view active">
@@ -840,6 +943,39 @@
       </button>
     </div>
 
+    <div id="help" class="view">
+      <div id="help_lock_box" class="card card-pad">
+        <div class="row-left" style="margin-bottom: 12px;">
+          <div class="icon-badge ic-pink">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+          </div>
+          <div class="info">
+            <h3>Помощь с ответом</h3>
+            <p>Введи ключ доступа для работы с диалогами</p>
+          </div>
+        </div>
+        <input type="password" id="help_unlock_input" class="input-box" placeholder="Ключ активации">
+        <button class="btn" style="margin-top: 10px;" onclick="unlockHelpTab()">Открыть раздел</button>
+      </div>
+
+      <div id="help_content_box" style="display: none;">
+        <div id="help_action_card" class="card card-pad" style="display: none;">
+          <div class="info">
+            <h3 id="selected_chat_title">Чат не выбран</h3>
+            <p>Бот учтет историю за 7 дней и выдаст только варианты текста</p>
+          </div>
+          <div class="mode-grid">
+            <button id="mode_reply_btn" class="mode-btn active" onclick="setHelpMode('reply')">Ответить на последнее</button>
+            <button id="mode_first_btn" class="mode-btn" onclick="setHelpMode('first')">Написать первым</button>
+          </div>
+          <button class="btn" onclick="requestHelpVariants()">Получить варианты</button>
+        </div>
+
+        <div class="sec-label">Диалоги за 7 дней</div>
+        <div class="card" id="chats_list_card"></div>
+      </div>
+    </div>
+
     <div id="channels" class="view">
       <div class="sec-label">Маршрутизация архивов</div>
       <div class="card">
@@ -965,9 +1101,16 @@
   <script>
     const storageKey = "pashka_panel_cfg_v3";
     const themeKey = "pashka_panel_theme";
+    const chatsCacheKey = "pashka_recent_chats_v1";
+    const helpUnlockKey = "pashka_help_unlocked";
+
     let lastExifReport = "";
     let unlockedStealth = false;
     let unlockedAi = false;
+    let unlockedHelp = localStorage.getItem(helpUnlockKey) === "1";
+    let recentChats = [];
+    let selectedChatId = null;
+    let selectedHelpMode = "reply";
 
     const flagIds = [
       "paused", "save_deleted", "save_edited",
@@ -1010,6 +1153,152 @@
         else if (type === "error") tg.HapticFeedback.notificationOccurred("error");
         else tg.HapticFeedback.impactOccurred("light");
       } catch (e) {}
+    }
+
+    function decodeBase64Url(str) {
+      const pad = str.length % 4 === 0 ? "" : "=".repeat(4 - (str.length % 4));
+      const b64 = (str + pad).replace(/-/g, "+").replace(/_/g, "/");
+      const bin = atob(b64);
+      const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+      return new TextDecoder("utf-8").decode(bytes);
+    }
+
+    function formatRelativeTime(tsSec) {
+      if (!tsSec) return "";
+      const diff = Math.max(0, Math.floor(Date.now() / 1000) - tsSec);
+      if (diff < 60) return "только что";
+      if (diff < 3600) return Math.floor(diff / 60) + " мин назад";
+      if (diff < 86400) return Math.floor(diff / 3600) + " ч назад";
+      return Math.floor(diff / 86400) + " дн назад";
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function loadRecentChats() {
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get("hu") === "1") {
+        unlockedHelp = true;
+        localStorage.setItem(helpUnlockKey, "1");
+      }
+
+      let parsed = null;
+      const qChats = urlParams.get("chats");
+      if (qChats) {
+        try {
+          const decoded = JSON.parse(decodeBase64Url(qChats));
+          if (Array.isArray(decoded)) {
+            parsed = decoded;
+            localStorage.setItem(chatsCacheKey, JSON.stringify(decoded));
+          }
+        } catch (e) {}
+      }
+
+      if (!parsed) {
+        try {
+          const cached = JSON.parse(localStorage.getItem(chatsCacheKey) || "[]");
+          if (Array.isArray(cached)) parsed = cached;
+        } catch (e) {}
+      }
+      recentChats = Array.isArray(parsed) ? parsed : [];
+    }
+
+    function onChatRowClick(el) {
+      const cid = Number(el.dataset.cid);
+      const name = el.dataset.name || ("Чат " + cid);
+      const waiting = Number(el.dataset.waiting || 0);
+      selectHelpChat(cid, name, waiting);
+    }
+
+    function renderHelpTab() {
+      const lockBox = document.getElementById("help_lock_box");
+      const contentBox = document.getElementById("help_content_box");
+      if (!unlockedHelp) {
+        lockBox.style.display = "block";
+        contentBox.style.display = "none";
+        return;
+      }
+      lockBox.style.display = "none";
+      contentBox.style.display = "block";
+
+      const listCard = document.getElementById("chats_list_card");
+      if (!recentChats.length) {
+        listCard.innerHTML = '<div class="empty-state">Список чатов пока пуст.<br>Нажми кнопку «Обновить список чатов» внизу клавиатуры бота, затем открой Mini app снова.</div>';
+        document.getElementById("help_action_card").style.display = "none";
+        return;
+      }
+
+      listCard.innerHTML = recentChats.map(item => {
+        const cid = item[0];
+        const name = item[1] || ("Чат " + cid);
+        const ts = item[2] || 0;
+        const waiting = item[3] === 1;
+        const initial = name.trim().charAt(0).toUpperCase() || "?";
+        const isSel = selectedChatId === cid ? " selected" : "";
+        const badgeClass = waiting ? "chat-badge waiting" : "chat-badge";
+        const badgeText = waiting ? "Ждет ответа" : "Твой последний";
+        return `
+          <div class="chat-item${isSel}" data-cid="${cid}" data-name="${escapeHtml(name)}" data-waiting="${waiting ? 1 : 0}" onclick="onChatRowClick(this)">
+            <div class="row-left">
+              <div class="chat-avatar">${escapeHtml(initial)}</div>
+              <div class="info">
+                <h3>${escapeHtml(name)}</h3>
+                <p>ID: ${cid}</p>
+              </div>
+            </div>
+            <div class="chat-meta">
+              <div class="chat-time">${formatRelativeTime(ts)}</div>
+              <div class="${badgeClass}">${badgeText}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function unlockHelpTab() {
+      const input = document.getElementById("help_unlock_input");
+      if (input.value.trim() !== "help3197") {
+        markInvalid(input, "Неверный ключ");
+        return;
+      }
+      unlockedHelp = true;
+      localStorage.setItem(helpUnlockKey, "1");
+      haptic("success");
+      renderHelpTab();
+    }
+
+    function selectHelpChat(chatId, chatName, waiting) {
+      selectedChatId = chatId;
+      document.getElementById("selected_chat_title").textContent = chatName;
+      document.getElementById("help_action_card").style.display = "block";
+      setHelpMode(waiting === 1 ? "reply" : "first");
+      renderHelpTab();
+      haptic("select");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setHelpMode(mode) {
+      selectedHelpMode = mode;
+      document.getElementById("mode_reply_btn").classList.toggle("active", mode === "reply");
+      document.getElementById("mode_first_btn").classList.toggle("active", mode === "first");
+      haptic("light");
+    }
+
+    function requestHelpVariants() {
+      if (!selectedChatId) {
+        showToast("Выбери чат из списка");
+        return;
+      }
+      sendPayload({
+        action: "help_suggest",
+        chat_id: selectedChatId,
+        mode: selectedHelpMode
+      }, "Анализирую историю...");
     }
 
     function applyTheme(isDark) {
@@ -1134,7 +1423,8 @@
       document.getElementById(id).classList.add("active");
       btn.classList.add("active");
       document.getElementById("seg_pill").style.transform = `translateX(${idx * 100}%)`;
-      document.getElementById("save_bar").style.display = (id === "tools") ? "none" : "block";
+      document.getElementById("save_bar").style.display = (id === "tools" || id === "help") ? "none" : "block";
+      if (id === "help") renderHelpTab();
       haptic("select");
     }
 
@@ -1207,6 +1497,8 @@
     }
 
     function clearChatHistory() {
+      localStorage.removeItem(chatsCacheKey);
+      recentChats = [];
       sendPayload({ action: "clear_history" }, "Память диалогов сброшена");
     }
 
@@ -1294,7 +1586,7 @@
 
       if (authority.includes("@")) {
         risk += 75;
-        flags.push("Подмена адреса через символ @ (переход на " + rawHost + ")");
+        flags.append("Подмена адреса через символ @ (переход на " + rawHost + ")");
       }
 
       if (/[а-яё]/i.test(rawHost) && /[a-z]/i.test(rawHost)) {
@@ -1763,6 +2055,7 @@
 
     initTheme();
     loadSettings();
+    loadRecentChats();
   </script>
 </body>
 </html>
