@@ -25,7 +25,6 @@
       --danger-bg: rgba(255, 59, 48, 0.12);
       --warn: #ff9500;
       --ok: #34c759;
-      --blue: #007aff;
       --soft-btn: rgba(118, 118, 128, 0.12);
       --shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
       --pill-shadow: 0 2px 6px rgba(0, 0, 0, 0.1), 0 0.5px 1px rgba(0, 0, 0, 0.06);
@@ -49,7 +48,6 @@
       --danger-bg: rgba(255, 69, 58, 0.16);
       --warn: #ff9f0a;
       --ok: #30d158;
-      --blue: #0a84ff;
       --soft-btn: rgba(118, 118, 128, 0.24);
       --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
       --pill-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
@@ -145,7 +143,7 @@
     .seg-bar {
       position: relative;
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       background: var(--seg-bg);
       padding: 2.5px;
       border-radius: 10px;
@@ -157,7 +155,7 @@
       top: 2.5px;
       bottom: 2.5px;
       left: 2.5px;
-      width: calc((100% - 5px) / 5);
+      width: calc((100% - 5px) / 4);
       background: var(--seg-pill);
       border-radius: 8px;
       box-shadow: var(--pill-shadow);
@@ -171,13 +169,10 @@
       border: none;
       background: transparent;
       padding: 6.5px 2px;
-      font-size: 11.5px;
+      font-size: 13px;
       font-weight: 500;
       color: var(--muted);
       cursor: pointer;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
       transition: color 0.2s ease;
     }
 
@@ -273,9 +268,6 @@
       font-weight: 500;
       line-height: 1.25;
       color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     .info p {
@@ -283,9 +275,6 @@
       color: var(--muted);
       margin-top: 2px;
       line-height: 1.3;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     .switch {
@@ -431,120 +420,6 @@
     .ch-input::placeholder {
       color: var(--muted);
       font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-
-    .chat-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 11px 0;
-      border-bottom: 0.5px solid var(--line);
-      cursor: pointer;
-      gap: 10px;
-      transition: opacity 0.12s ease;
-    }
-
-    .chat-item:last-child {
-      border-bottom: none;
-    }
-
-    .chat-item:active {
-      opacity: 0.7;
-    }
-
-    .chat-avatar {
-      position: relative;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      color: #ffffff;
-      font-size: 16px;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      overflow: hidden;
-    }
-
-    .chat-avatar img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0;
-      transition: opacity 0.2s ease;
-    }
-
-    .av-c0 { background: linear-gradient(135deg, #ff5e62, #ff9966); }
-    .av-c1 { background: linear-gradient(135deg, #56ccf2, #2f80ed); }
-    .av-c2 { background: linear-gradient(135deg, #a18cd1, #fbc2eb); }
-    .av-c3 { background: linear-gradient(135deg, #43e97b, #38f9d7); }
-    .av-c4 { background: linear-gradient(135deg, #fa709a, #fee140); }
-    .av-c5 { background: linear-gradient(135deg, #667eea, #764ba2); }
-
-    .chat-item.selected .chat-avatar {
-      box-shadow: 0 0 0 2.5px var(--blue);
-    }
-
-    .chat-meta {
-      text-align: right;
-      flex-shrink: 0;
-    }
-
-    .chat-time {
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-
-    .chat-badge {
-      display: inline-block;
-      margin-top: 3px;
-      padding: 2px 7px;
-      border-radius: 10px;
-      font-size: 10.5px;
-      font-weight: 600;
-      background: var(--soft-btn);
-      color: var(--muted);
-    }
-
-    .chat-badge.waiting {
-      background: rgba(52, 199, 89, 0.16);
-      color: var(--ok);
-    }
-
-    .mode-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin: 10px 0 12px;
-    }
-
-    .mode-btn {
-      padding: 10px 8px;
-      border-radius: 10px;
-      border: 1.5px solid var(--line);
-      background: var(--card-elevated);
-      color: var(--text);
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
-    }
-
-    .mode-btn.active {
-      border-color: var(--accent);
-      background: var(--accent);
-      color: var(--accent-text);
-    }
-
-    .empty-state {
-      padding: 20px 8px;
-      text-align: center;
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.45;
     }
 
     .btn-row {
@@ -802,11 +677,10 @@
 
     <div class="seg-bar">
       <div id="seg_pill" class="seg-pill"></div>
-      <button class="seg-btn active" onclick="switchTab('main', 0, this)">Главное</button>
+      <button class="seg-btn active" onclick="switchTab('main', 0, this)">Основное</button>
       <button class="seg-btn" onclick="switchTab('modes', 1, this)">Режимы</button>
-      <button class="seg-btn" onclick="switchTab('help', 2, this)">Помощь</button>
-      <button class="seg-btn" onclick="switchTab('channels', 3, this)">Каналы</button>
-      <button class="seg-btn" onclick="switchTab('tools', 4, this)">Скан</button>
+      <button class="seg-btn" onclick="switchTab('channels', 2, this)">Каналы</button>
+      <button class="seg-btn" onclick="switchTab('tools', 3, this)">Проверка</button>
     </div>
 
     <div id="main" class="view active">
@@ -935,7 +809,7 @@
           <input type="password" id="stealth_code" class="input-box" placeholder="Пароль доступа">
         </div>
 
-        <div class="row row-no-border" id="ai_row">
+        <div class="row" id="ai_row">
           <div class="row-left">
             <div class="icon-badge ic-indigo">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
@@ -950,8 +824,46 @@
             <span class="slider"></span>
           </label>
         </div>
-        <div id="ai_wrap" class="secret-wrap last-secret">
+        <div id="ai_wrap" class="secret-wrap">
           <input type="password" id="ai_code" class="input-box" placeholder="Ключ активации">
+        </div>
+
+        <div class="row" id="help_row">
+          <div class="row-left">
+            <div class="icon-badge ic-orange">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            </div>
+            <div class="info">
+              <h3>Помощь с ответом</h3>
+              <p>Сразу присылать 3 варианта ответа в личку</p>
+            </div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="help_mode" onchange="toggleSecretInputs(); haptic('light')">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div id="help_wrap" class="secret-wrap">
+          <input type="password" id="help_code" class="input-box" placeholder="Ключ активации">
+        </div>
+
+        <div class="row row-no-border" id="love_row">
+          <div class="row-left">
+            <div class="icon-badge ic-pink">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </div>
+            <div class="info">
+              <h3>Анти-френдзона</h3>
+              <p>Флирт, баланс и защита от френдзоны</p>
+            </div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="love_mode" onchange="toggleSecretInputs(); haptic('light')">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div id="love_wrap" class="secret-wrap last-secret">
+          <input type="password" id="love_code" class="input-box" placeholder="Активатор режима">
         </div>
       </div>
 
@@ -964,60 +876,6 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path><path d="M16 16h5v5"></path></svg>
         Сбросить память диалогов
       </button>
-    </div>
-
-    <div id="help" class="view">
-      <div id="help_lock_box" class="card card-pad">
-        <div class="row-left" style="margin-bottom: 12px;">
-          <div class="icon-badge ic-pink">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-          </div>
-          <div class="info">
-            <h3>Помощь с ответом</h3>
-            <p>Введи ключ доступа для работы с диалогами</p>
-          </div>
-        </div>
-        <input type="password" id="help_unlock_input" class="input-box" placeholder="Ключ активации">
-        <button class="btn" style="margin-top: 10px;" onclick="unlockHelpTab()">Открыть раздел</button>
-      </div>
-
-      <div id="help_content_box" style="display: none;">
-        <div class="card">
-          <div class="row row-no-border">
-            <div class="row-left">
-              <div class="icon-badge ic-pink">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-              </div>
-              <div class="info">
-                <h3>Анти-френдзона</h3>
-                <p>Флирт, баланс и защита от френдзоны</p>
-              </div>
-            </div>
-            <label class="switch">
-              <input type="checkbox" id="love_mode" onchange="onLoveToggle(); haptic('light')">
-              <span class="slider"></span>
-            </label>
-          </div>
-          <div id="love_wrap" class="secret-wrap last-secret">
-            <input type="password" id="love_code" class="input-box" placeholder="Введи активатор love" oninput="checkLoveInput(this)">
-          </div>
-        </div>
-
-        <div id="help_action_card" class="card card-pad" style="display: none;">
-          <div class="info">
-            <h3 id="selected_chat_title">Чат не выбран</h3>
-            <p id="selected_chat_sub">Бот учтет историю за 7 дней и выдаст варианты</p>
-          </div>
-          <div class="mode-grid">
-            <button id="mode_reply_btn" class="mode-btn active" onclick="setHelpMode('reply')">Ответить на последнее</button>
-            <button id="mode_first_btn" class="mode-btn" onclick="setHelpMode('first')">Написать первым</button>
-          </div>
-          <button class="btn" onclick="requestHelpVariants()">Получить варианты</button>
-        </div>
-
-        <div class="sec-label">Диалоги за 7 дней</div>
-        <div class="card" id="chats_list_card"></div>
-      </div>
     </div>
 
     <div id="channels" class="view">
@@ -1143,26 +1001,18 @@
   </div>
 
   <script>
-    const storageKey = "pashka_panel_cfg_v3";
+    const storageKey = "pashka_panel_cfg_v4";
     const themeKey = "pashka_panel_theme";
-    const chatsCacheKey = "pashka_recent_chats_v2";
-    const helpUnlockKey = "pashka_help_unlocked";
-    const loveUnlockKey = "pashka_love_unlocked";
-    const loveStateKey = "pashka_love_state";
-
     let lastExifReport = "";
     let unlockedStealth = false;
     let unlockedAi = false;
-    let unlockedHelp = localStorage.getItem(helpUnlockKey) === "1";
-    let unlockedLove = localStorage.getItem(loveUnlockKey) === "1";
-    let recentChats = [];
-    let selectedChatId = null;
-    let selectedHelpMode = "reply";
+    let unlockedHelp = false;
+    let unlockedLove = false;
 
     const flagIds = [
       "paused", "save_deleted", "save_edited",
       "save_voice_circles", "save_photo_video", "save_protected",
-      "stealth_mode", "ai_mode"
+      "stealth_mode", "ai_mode", "help_mode", "love_mode"
     ];
 
     const OFFICIAL_BRANDS = {
@@ -1200,225 +1050,6 @@
         else if (type === "error") tg.HapticFeedback.notificationOccurred("error");
         else tg.HapticFeedback.impactOccurred("light");
       } catch (e) {}
-    }
-
-    function decodeBase64Url(str) {
-      const pad = str.length % 4 === 0 ? "" : "=".repeat(4 - (str.length % 4));
-      const b64 = (str + pad).replace(/-/g, "+").replace(/_/g, "/");
-      const bin = atob(b64);
-      const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
-      return new TextDecoder("utf-8").decode(bytes);
-    }
-
-    function formatRelativeTime(tsSec) {
-      if (!tsSec) return "";
-      const diff = Math.max(0, Math.floor(Date.now() / 1000) - tsSec);
-      if (diff < 60) return "только что";
-      if (diff < 3600) return Math.floor(diff / 60) + " мин назад";
-      if (diff < 86400) return Math.floor(diff / 3600) + " ч назад";
-      return Math.floor(diff / 86400) + " дн назад";
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function getInitial(name, uname) {
-      const src = (name && !name.startsWith("Чат ") && !name.startsWith("Пользователь "))
-        ? name
-        : (uname || name || "?");
-      const clean = src.replace(/^@+/, "").trim();
-      return clean ? clean.charAt(0).toUpperCase() : "?";
-    }
-
-    function loadRecentChats() {
-      const urlParams = new URLSearchParams(window.location.search);
-      if (urlParams.get("hu") === "1") {
-        unlockedHelp = true;
-        localStorage.setItem(helpUnlockKey, "1");
-      }
-
-      const lm = urlParams.get("lm");
-      const loveCheckbox = document.getElementById("love_mode");
-      if (lm === "1") {
-        unlockedLove = true;
-        localStorage.setItem(loveUnlockKey, "1");
-        localStorage.setItem(loveStateKey, "1");
-        loveCheckbox.checked = true;
-      } else if (lm === "0") {
-        localStorage.setItem(loveStateKey, "0");
-        loveCheckbox.checked = false;
-      } else {
-        loveCheckbox.checked = localStorage.getItem(loveStateKey) === "1";
-      }
-
-      let parsed = null;
-      const qChats = urlParams.get("chats");
-      if (qChats) {
-        try {
-          const decoded = JSON.parse(decodeBase64Url(qChats));
-          if (Array.isArray(decoded)) {
-            parsed = decoded;
-            localStorage.setItem(chatsCacheKey, JSON.stringify(decoded));
-          }
-        } catch (e) {}
-      }
-
-      if (!parsed) {
-        try {
-          const cached = JSON.parse(localStorage.getItem(chatsCacheKey) || "[]");
-          if (Array.isArray(cached)) parsed = cached;
-        } catch (e) {}
-      }
-      recentChats = Array.isArray(parsed) ? parsed : [];
-    }
-
-    function onLoveToggle() {
-      const checked = document.getElementById("love_mode").checked;
-      const wrap = document.getElementById("love_wrap");
-      if (checked && !unlockedLove) {
-        wrap.classList.add("open");
-      } else {
-        wrap.classList.remove("open");
-        localStorage.setItem(loveStateKey, checked ? "1" : "0");
-      }
-    }
-
-    function checkLoveInput(el) {
-      if (el.value.trim().toLowerCase() === "love") {
-        unlockedLove = true;
-        localStorage.setItem(loveUnlockKey, "1");
-        localStorage.setItem(loveStateKey, "1");
-        el.value = "";
-        document.getElementById("love_wrap").classList.remove("open");
-        haptic("success");
-        showToast("Защита от френдзоны активирована");
-      }
-    }
-
-    function onChatRowClick(el) {
-      const cid = Number(el.dataset.cid);
-      const name = el.dataset.name || "Контакт";
-      const uname = el.dataset.uname || "";
-      const waiting = Number(el.dataset.waiting || 0);
-      selectHelpChat(cid, name, uname, waiting);
-    }
-
-    function renderHelpTab() {
-      const lockBox = document.getElementById("help_lock_box");
-      const contentBox = document.getElementById("help_content_box");
-      if (!unlockedHelp) {
-        lockBox.style.display = "block";
-        contentBox.style.display = "none";
-        return;
-      }
-      lockBox.style.display = "none";
-      contentBox.style.display = "block";
-
-      const listCard = document.getElementById("chats_list_card");
-      if (!recentChats.length) {
-        listCard.innerHTML = '<div class="empty-state">Список чатов пока пуст.<br>Нажми кнопку «Обновить список чатов» внизу клавиатуры бота, затем открой Mini app снова.</div>';
-        document.getElementById("help_action_card").style.display = "none";
-        return;
-      }
-
-      listCard.innerHTML = recentChats.map(item => {
-        const cid = item[0];
-        const rawName = item[1] || "";
-        const ts = item[2] || 0;
-        const waiting = item[3] === 1;
-        const uname = (item[4] || "").replace(/^@+/, "");
-        const displayName = rawName || (uname ? "@" + uname : "Контакт");
-        const subText = uname ? "@" + uname : "Без юзернейма";
-        const initial = getInitial(rawName, uname);
-        const colorClass = "av-c" + (Math.abs(cid) % 6);
-        const isSel = selectedChatId === cid ? " selected" : "";
-        const badgeClass = waiting ? "chat-badge waiting" : "chat-badge";
-        const badgeText = waiting ? "Ждет ответа" : "Твой последний";
-        const avatarImg = uname
-          ? `<img src="https://t.me/i/userpic/160/${encodeURIComponent(uname)}.jpg" alt="" onload="if(this.naturalWidth>10){this.style.opacity=1;}else{this.remove();}" onerror="this.remove()">`
-          : "";
-
-        return `
-          <div class="chat-item${isSel}" data-cid="${cid}" data-name="${escapeHtml(displayName)}" data-uname="${escapeHtml(uname)}" data-waiting="${waiting ? 1 : 0}" onclick="onChatRowClick(this)">
-            <div class="row-left">
-              <div class="chat-avatar ${colorClass}">
-                <span>${escapeHtml(initial)}</span>
-                ${avatarImg}
-              </div>
-              <div class="info">
-                <h3>${escapeHtml(displayName)}</h3>
-                <p>${escapeHtml(subText)}</p>
-              </div>
-            </div>
-            <div class="chat-meta">
-              <div class="chat-time">${formatRelativeTime(ts)}</div>
-              <div class="${badgeClass}">${badgeText}</div>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function unlockHelpTab() {
-      const input = document.getElementById("help_unlock_input");
-      if (input.value.trim() !== "help3197") {
-        markInvalid(input, "Неверный ключ");
-        return;
-      }
-      unlockedHelp = true;
-      localStorage.setItem(helpUnlockKey, "1");
-      haptic("success");
-      renderHelpTab();
-    }
-
-    function selectHelpChat(chatId, chatName, uname, waiting) {
-      selectedChatId = chatId;
-      document.getElementById("selected_chat_title").textContent = chatName;
-      document.getElementById("selected_chat_sub").textContent = uname ? ("@" + uname + " · анализ истории за 7 дней") : "Анализ истории за 7 дней";
-      document.getElementById("help_action_card").style.display = "block";
-      setHelpMode(waiting === 1 ? "reply" : "first");
-      renderHelpTab();
-      haptic("select");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function setHelpMode(mode) {
-      selectedHelpMode = mode;
-      document.getElementById("mode_reply_btn").classList.toggle("active", mode === "reply");
-      document.getElementById("mode_first_btn").classList.toggle("active", mode === "first");
-      haptic("light");
-    }
-
-    function requestHelpVariants() {
-      if (!selectedChatId) {
-        showToast("Выбери чат из списка");
-        return;
-      }
-      const loveChecked = document.getElementById("love_mode").checked;
-      if (loveChecked && !unlockedLove) {
-        const loveInput = document.getElementById("love_code");
-        if (loveInput.value.trim().toLowerCase() !== "love") {
-          markInvalid(loveInput, "Введи активатор love");
-          return;
-        }
-        unlockedLove = true;
-        localStorage.setItem(loveUnlockKey, "1");
-        loveInput.value = "";
-        document.getElementById("love_wrap").classList.remove("open");
-      }
-      localStorage.setItem(loveStateKey, loveChecked ? "1" : "0");
-
-      sendPayload({
-        action: "help_suggest",
-        chat_id: selectedChatId,
-        mode: selectedHelpMode,
-        love_mode: loveChecked
-      }, loveChecked ? "Подбираю анти-френдзона варианты..." : "Анализирую историю...");
     }
 
     function applyTheme(isDark) {
@@ -1485,56 +1116,67 @@
     }
 
     function toggleSecretInputs() {
-      const stOn = document.getElementById("stealth_mode").checked;
-      const aiOn = document.getElementById("ai_mode").checked;
-      const stWrap = document.getElementById("stealth_wrap");
-      const aiWrap = document.getElementById("ai_wrap");
-      const stRow = document.getElementById("stealth_row");
-
-      if (stOn && !unlockedStealth) {
-        stWrap.classList.add("open");
-        stRow.style.borderBottom = "none";
-      } else {
-        stWrap.classList.remove("open");
-        stRow.style.borderBottom = "0.5px solid var(--line)";
-      }
-
-      if (aiOn && !unlockedAi) {
-        aiWrap.classList.add("open");
-      } else {
-        aiWrap.classList.remove("open");
-      }
+      const items = [
+        { cb: "stealth_mode", wrap: "stealth_wrap", row: "stealth_row", unlocked: unlockedStealth, isLast: false },
+        { cb: "ai_mode", wrap: "ai_wrap", row: "ai_row", unlocked: unlockedAi, isLast: false },
+        { cb: "help_mode", wrap: "help_wrap", row: "help_row", unlocked: unlockedHelp, isLast: false },
+        { cb: "love_mode", wrap: "love_wrap", row: "love_row", unlocked: unlockedLove, isLast: true }
+      ];
+      items.forEach(item => {
+        const on = document.getElementById(item.cb).checked;
+        const wrap = document.getElementById(item.wrap);
+        const row = document.getElementById(item.row);
+        if (on && !item.unlocked) {
+          wrap.classList.add("open");
+          if (!item.isLast) row.style.borderBottom = "none";
+        } else {
+          wrap.classList.remove("open");
+          if (!item.isLast) row.style.borderBottom = "0.5px solid var(--line)";
+        }
+      });
     }
 
     function loadSettings() {
       try {
         const raw = localStorage.getItem(storageKey);
-        if (!raw) {
-          updateStatusBadge();
-          return;
-        }
-        const data = JSON.parse(raw);
-
-        flagIds.forEach(k => {
-          if (typeof data[k] === "boolean" && document.getElementById(k)) {
-            document.getElementById(k).checked = data[k];
-          }
-        });
-
-        if (data.stealth_mode) unlockedStealth = true;
-        if (data.ai_mode) unlockedAi = true;
-
-        if (data.channels) {
-          ["text", "photo", "video", "voice", "video_note"].forEach(m => {
-            const el = document.getElementById("ch_" + m);
-            if (el && data.channels[m]) {
-              el.value = data.channels[m];
+        if (raw) {
+          const data = JSON.parse(raw);
+          flagIds.forEach(k => {
+            if (typeof data[k] === "boolean" && document.getElementById(k)) {
+              document.getElementById(k).checked = data[k];
             }
           });
+          if (data.stealth_mode) unlockedStealth = true;
+          if (data.ai_mode) unlockedAi = true;
+          if (data.help_mode) unlockedHelp = true;
+          if (data.love_mode) unlockedLove = true;
+
+          if (data.channels) {
+            ["text", "photo", "video", "voice", "video_note"].forEach(m => {
+              const el = document.getElementById("ch_" + m);
+              if (el && data.channels[m]) el.value = data.channels[m];
+            });
+          }
         }
-        toggleSecretInputs();
-        updateStatusBadge();
       } catch (e) {}
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("hm") === "1") {
+        document.getElementById("help_mode").checked = true;
+        unlockedHelp = true;
+      } else if (params.get("hm") === "0") {
+        document.getElementById("help_mode").checked = false;
+      }
+
+      if (params.get("lm") === "1") {
+        document.getElementById("love_mode").checked = true;
+        unlockedLove = true;
+      } else if (params.get("lm") === "0") {
+        document.getElementById("love_mode").checked = false;
+      }
+
+      toggleSecretInputs();
+      updateStatusBadge();
     }
 
     function switchTab(id, idx, btn) {
@@ -1543,8 +1185,7 @@
       document.getElementById(id).classList.add("active");
       btn.classList.add("active");
       document.getElementById("seg_pill").style.transform = `translateX(${idx * 100}%)`;
-      document.getElementById("save_bar").style.display = (id === "tools" || id === "help") ? "none" : "block";
-      if (id === "help") renderHelpTab();
+      document.getElementById("save_bar").style.display = (id === "tools") ? "none" : "block";
       haptic("select");
     }
 
@@ -1566,8 +1207,13 @@
     function saveSettings() {
       const stChecked = document.getElementById("stealth_mode").checked;
       const aiChecked = document.getElementById("ai_mode").checked;
+      const helpChecked = document.getElementById("help_mode").checked;
+      const loveChecked = document.getElementById("love_mode").checked;
+
       const stInput = document.getElementById("stealth_code");
       const aiInput = document.getElementById("ai_code");
+      const helpInput = document.getElementById("help_code");
+      const loveInput = document.getElementById("love_code");
 
       if (stChecked && !unlockedStealth) {
         if (stInput.value.trim() !== "killme3197") {
@@ -1587,6 +1233,24 @@
       }
       if (!aiChecked) unlockedAi = false;
 
+      if (helpChecked && !unlockedHelp) {
+        if (helpInput.value.trim() !== "help3197") {
+          markInvalid(helpInput, "Неверный ключ");
+          return;
+        }
+        unlockedHelp = true;
+      }
+      if (!helpChecked) unlockedHelp = false;
+
+      if (loveChecked && !unlockedLove) {
+        if (loveInput.value.trim().toLowerCase() !== "love") {
+          markInvalid(loveInput, "Неверный активатор");
+          return;
+        }
+        unlockedLove = true;
+      }
+      if (!loveChecked) unlockedLove = false;
+
       toggleSecretInputs();
 
       const payload = {
@@ -1599,7 +1263,8 @@
         save_protected: document.getElementById("save_protected").checked,
         stealth_mode: stChecked,
         ai_mode: aiChecked,
-        love_mode: document.getElementById("love_mode").checked,
+        help_mode: helpChecked,
+        love_mode: loveChecked,
         channels: {
           text: document.getElementById("ch_text").value.trim() || null,
           photo: document.getElementById("ch_photo").value.trim() || null,
@@ -1618,8 +1283,6 @@
     }
 
     function clearChatHistory() {
-      localStorage.removeItem(chatsCacheKey);
-      recentChats = [];
       sendPayload({ action: "clear_history" }, "Память диалогов сброшена");
     }
 
@@ -2176,7 +1839,6 @@
 
     initTheme();
     loadSettings();
-    loadRecentChats();
   </script>
 </body>
 </html>
